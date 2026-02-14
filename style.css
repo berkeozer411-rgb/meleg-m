@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at bottom, #001a1a, #000);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Neon Yazı */
+.neon {
+  margin-top: 60px;
+  font-size: 60px;
+  color: #00ffff;
+  text-shadow:
+    0 0 5px #00ffff,
+    0 0 10px #00ffff,
+    0 0 20px #00ffff,
+    0 0 40px #00ffff;
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from { text-shadow: 0 0 10px #00ffff; }
+  to { text-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff; }
+}
+
+/* Flower */
+.flower {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 350px;
+}
+
+/* Stem */
+.stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  height: 220px;
+  background: linear-gradient(to top, #00ff88, #00cc66);
+  transform-origin: bottom;
+  transform: translateX(-50%) scaleY(0);
+  animation: grow 2s ease-out forwards;
+}
+
+@keyframes grow {
+  to { transform: translateX(-50%) scaleY(1); }
+}
+
+/* Petals */
+.petal {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle, #00ffff, #0088ff);
+  border-radius: 50%;
+  top: 80px;
+  left: 50%;
+  transform-origin: center;
+  opacity: 0;
+}
+
+/* TEK TEK AÇILMA */
+.p1 { transform: translateX(-50%) rotate(0deg) translateY(-45px); animation: bloom 1s 2s forwards; }
+.p2 { transform: translateX(-50%) rotate(72deg) translateY(-45px); animation: bloom 1s 2.2s forwards; }
+.p3 { transform: translateX(-50%) rotate(144deg) translateY(-45px); animation: bloom 1s 2.4s forwards; }
+.p4 { transform: translateX(-50%) rotate(216deg) translateY(-45px); animation: bloom 1s 2.6s forwards; }
+.p5 { transform: translateX(-50%) rotate(288deg) translateY(-45px); animation: bloom 1s 2.8s forwards; }
+
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Center Glow */
+.center {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: #00ffff;
+  border-radius: 50%;
+  top: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px #00ffff; }
+  to { box-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff; }
+}
